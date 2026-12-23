@@ -1,1284 +1,573 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Troubleshooting Stars | Computer Troubleshooting & IT Support</title>
-  <meta name="description" content="Calm, reliable remote and on-site computer troubleshooting & IT support for Columbia and Richland County, SC. Save our contact card, check rates, and schedule online." />
+  <title>Troubleshooting Stars, LLC — Rate Card &amp; Contact</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              950: '#0a1120',
-              900: '#0f172a',
-              800: '#1e293b',
-              700: '#334155',
-            },
-            star: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
+    /* Design tokens for dark glassmorphic concierge aesthetic */
+    :root {
+      --bg: #06080f;
+      --panel: rgba(14, 19, 34, 0.88);
+      --panel-elev: rgba(20, 27, 48, 0.94);
+      --ink: #f5f7fc;
+      --ink-muted: #98a6c7;
+      --ink-subtle: #6a7899;
+      --cyan: #56ccf2;
+      --violet: #b06bf5;
+      --hairline: rgba(203, 218, 255, 0.12);
+      --hairline-strong: rgba(86, 204, 242, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse 80% 42% at 50% -6%, rgba(86, 204, 242, 0.17), transparent 70%),
+        radial-gradient(ellipse 65% 36% at 88% 12%, rgba(176, 107, 245, 0.14), transparent 72%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
-    /* Subtle star pattern for hero card */
-    .star-bg {
-      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px);
-      background-size: 24px 24px;
+
+    .hero-panel {
+      position: relative;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.54);
     }
-    /* Smooth card selection & hover */
-    .service-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(86, 204, 242, 0.62),
+        rgba(176, 107, 245, 0.62),
+        transparent
+      );
     }
-    .service-card:hover {
+
+    .logo-frame {
+      background: #030408;
+      border: 1px solid var(--hairline);
+    }
+
+    .action-circle {
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01));
+      border: 1px solid var(--hairline-strong);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .action-item:hover .action-circle,
+    .action-item:focus-visible .action-circle {
       transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 10px 24px rgba(86, 204, 242, 0.18);
     }
-    /* Custom toggle switch */
-    .toggle-btn[aria-pressed="true"] {
-      background-color: #0f172a;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+
+    .action-item:active .action-circle {
+      transform: scale(0.95);
     }
-    .toggle-btn-amber[aria-pressed="true"] {
-      background-color: #f59e0b;
-      color: #0f172a;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+
+    .rate-sheet {
+      background: var(--panel);
+      border: 1px solid var(--hairline);
     }
-    /* Time slot pill */
-    .slot-pill[aria-pressed="true"] {
-      background-color: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+
+    .rate-row + .rate-row {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .membership-card {
+      background:
+        linear-gradient(145deg, rgba(86, 204, 242, 0.08), rgba(176, 107, 245, 0.11)),
+        var(--panel);
+      border: 1px solid rgba(176, 107, 245, 0.36);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+<body class="min-h-screen antialiased">
+  <main class="w-full max-w-[460px] mx-auto px-4 pt-7 pb-16">
+    <!-- Top Contact-Centered Hero Card -->
+    <section class="hero-panel rounded-[28px] px-5 pt-6 pb-7 text-center overflow-hidden" aria-label="Contact Card">
+      <!-- Form-Fitting Rectangle Neon Emblem (deploy image at images/TroubleshootingStarsRectangle.jpg) -->
+      <div class="logo-frame w-full max-w-[330px] aspect-[16/9] max-h-[196px] mx-auto rounded-[20px] overflow-hidden flex items-center justify-center p-2">
+        <svg
+          id="logoRectangle"
+          viewBox="0 0 320 180"
+          class="w-full h-full block"
+          role="img"
+          aria-label="Troubleshooting Stars Rectangle Neon Emblem"
+        >
+          <defs>
+            <linearGradient id="neonGradRect" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#56ccf2" />
+              <stop offset="50%" stop-color="#93c5fd" />
+              <stop offset="100%" stop-color="#b06bf5" />
+            </linearGradient>
+            <filter id="glowRect" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
 
-  <!-- Non-intrusive Auto-vCard Toast Banner -->
-  <div id="vcard-toast" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-slate-900 text-white border border-amber-400/40 rounded-2xl shadow-2xl px-4 py-3 flex items-center justify-between gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-12px]" role="status" aria-live="polite">
-    <div class="flex items-center gap-3 min-w-0">
-      <div class="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center shrink-0">
-        <!-- Star/Card Icon -->
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <rect width="320" height="180" rx="14" fill="#030408" />
+          <ellipse cx="160" cy="64" rx="108" ry="26" transform="rotate(-14 160 64)" fill="none" stroke="url(#neonGradRect)" stroke-width="2.1" filter="url(#glowRect)" />
+          <ellipse cx="160" cy="64" rx="92" ry="18" transform="rotate(12 160 64)" fill="none" stroke="#b06bf5" stroke-width="1.4" opacity="0.8" />
+
+          <polygon
+            points="160,18 173,46 204,49 180,69 187,99 160,83 133,99 140,69 116,49 147,46"
+            fill="#070b16"
+            stroke="url(#neonGradRect)"
+            stroke-width="2.6"
+            filter="url(#glowRect)"
+          />
+          <circle cx="160" cy="63" r="14" fill="#05070d" stroke="#7dd3fc" stroke-width="1.8" />
+          <path d="M160,55 v8" stroke="#e0f2fe" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M155,59.2 a7,7 0 1,0 10,0" fill="none" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round" />
+
+          <text x="160" y="125" text-anchor="middle" fill="url(#neonGradRect)" font-size="16" font-weight="900" letter-spacing="1.6" filter="url(#glowRect)">
+            TROUBLESHOOTING STARS
+          </text>
+          <line x1="42" y1="146" x2="278" y2="146" stroke="url(#neonGradRect)" stroke-width="1.6" opacity="0.85" />
         </svg>
       </div>
-      <div class="min-w-0">
-        <p class="text-sm font-semibold leading-tight truncate">Contact card ready</p>
-        <p class="text-xs text-slate-300 leading-tight mt-0.5">Tap to save if it didn't download automatically</p>
-      </div>
-    </div>
-    <div class="flex items-center gap-2 shrink-0">
-      <button type="button" onclick="downloadVCard(true)" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs px-3 py-2 rounded-xl transition cursor-pointer">
-        Save
-      </button>
-      <button type="button" onclick="dismissToast()" aria-label="Dismiss notification" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-  </div>
 
-  <!-- General Action Toast (Copy / Share / Feedback) -->
-  <div id="action-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-xl border border-slate-700 transition-all duration-300 opacity-0 pointer-events-none translate-y-3" role="status" aria-live="polite">
-    <span id="action-toast-text">Done!</span>
-  </div>
+      <!-- Business Name & Principal -->
+      <h1 class="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-[#f5f7fc]">
+        Troubleshooting Stars, LLC
+      </h1>
+      <p class="mt-1.5 text-xs font-medium tracking-[0.05em] text-[#98a6c7]">
+        Michael Henderson — Owner/Operator
+      </p>
 
-  <!-- Sticky Navigation Header -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <span class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm group-hover:bg-slate-800 transition">
-          <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 16.89l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2z" />
-          </svg>
-        </span>
-        <div class="leading-tight">
-          <span class="font-bold text-slate-900 text-base tracking-tight block">Troubleshooting Stars</span>
-          <span class="text-[11px] font-medium text-slate-500 hidden sm:block">Columbia &amp; Richland County, SC</span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#services" class="hover:text-slate-900 transition">Services</a>
-        <a href="#rates" class="hover:text-slate-900 transition">Rates</a>
-        <a href="#qr-portal" class="hover:text-slate-900 transition">Discounts</a>
-        <a href="#schedule" class="hover:text-slate-900 transition">Schedule</a>
-        <a href="#contact" class="hover:text-slate-900 transition">Contact</a>
-      </nav>
-
-      <!-- Header CTA -->
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="downloadVCard(true)" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-xl transition cursor-pointer">
-          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          vCard
-        </button>
-        <a href="#schedule" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl shadow-sm transition">
-          Book Now
+      <!-- 5 Circular Action Buttons -->
+      <div class="grid grid-cols-5 gap-1.5 mt-6 pt-5 border-t border-[rgba(203,218,255,0.12)]">
+        <a
+          href="tel:+18558778277"
+          class="action-item flex flex-col items-center gap-2 text-[11px] font-medium text-[#98a6c7]"
+        >
+          <span class="action-circle rounded-full flex items-center justify-center text-[#f5f7fc]" aria-hidden="true">
+            <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </span>
+          <span>Call</span>
         </a>
-        <!-- Mobile Menu Button -->
-        <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+
+        <a
+          href="sms:+18558778277"
+          class="action-item flex flex-col items-center gap-2 text-[11px] font-medium text-[#98a6c7]"
+        >
+          <span class="action-circle rounded-full flex items-center justify-center text-[#f5f7fc]" aria-hidden="true">
+            <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </span>
+          <span>Text</span>
+        </a>
+
+        <a
+          href="mailto:superstar@troubleshootingstars.com"
+          class="action-item flex flex-col items-center gap-2 text-[11px] font-medium text-[#98a6c7]"
+        >
+          <span class="action-circle rounded-full flex items-center justify-center text-[#f5f7fc]" aria-hidden="true">
+            <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </span>
+          <span>Email</span>
+        </a>
+
+        <button
+          type="button"
+          id="directVcardBtn"
+          class="action-item flex flex-col items-center gap-2 text-[11px] font-medium text-[#98a6c7] bg-transparent border-0 p-0 cursor-pointer"
+        >
+          <span class="action-circle rounded-full flex items-center justify-center text-[#f5f7fc]" aria-hidden="true">
+            <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+          </span>
+          <span>vCard</span>
+        </button>
+
+        <button
+          type="button"
+          id="openVcardQrBtn"
+          class="action-item flex flex-col items-center gap-2 text-[11px] font-medium text-[#98a6c7] bg-transparent border-0 p-0 cursor-pointer"
+          aria-haspopup="dialog"
+          aria-controls="vcardQrModal"
+        >
+          <span class="action-circle rounded-full flex items-center justify-center text-[#f5f7fc]" aria-hidden="true">
+            <svg class="w-[20px] h-[20px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <path d="M14 14h3v3h-3z" />
+              <path d="M20 14v7h-3" />
+              <path d="M14 20h3" />
+            </svg>
+          </span>
+          <span>vCard QR</span>
+        </button>
+      </div>
+
+      <!-- Toast Confirmation -->
+      <div
+        id="toast"
+        class="mt-3 min-h-[18px] text-xs font-medium text-[#56ccf2] opacity-0 transition-opacity duration-200"
+        role="status"
+        aria-live="polite"
+      ></div>
+    </section>
+
+    <!-- Rate Card Header -->
+    <div class="flex items-baseline justify-between mt-8 mb-3 px-1">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#98a6c7]">Rate Card</h2>
+      <span class="text-xs text-[#6a7899]">Labor &amp; Travel</span>
+    </div>
+
+    <!-- Hairline-Ruled Rate Card -->
+    <section class="rate-sheet rounded-[20px] overflow-hidden" aria-label="Rate Card">
+      <div class="rate-row flex items-baseline justify-between gap-4 px-[18px] py-[15px]">
+        <span class="text-[14.5px] font-medium text-[#f5f7fc]">Discounts (Members/Promos)</span>
+        <span class="text-[14px] font-semibold text-[#56ccf2] text-right shrink-0">-20% Labor (Excl. Travel)</span>
+      </div>
+      <div class="rate-row flex items-baseline justify-between gap-4 px-[18px] py-[15px]">
+        <span class="text-[14.5px] font-medium text-[#f5f7fc]">Hands On-Site Travel</span>
+        <span class="text-[14px] font-semibold text-[#56ccf2] text-right shrink-0">$0 Remote; $50 / 20 mi</span>
+      </div>
+      <div class="rate-row flex items-baseline justify-between gap-4 px-[18px] py-[15px]">
+        <span class="text-[14.5px] font-medium text-[#f5f7fc]">Discussions &amp; Diagnostics</span>
+        <span class="text-[14px] font-semibold text-[#56ccf2] text-right shrink-0">$50 / up to 20 min</span>
+      </div>
+      <div class="rate-row flex items-baseline justify-between gap-4 px-[18px] py-[15px]">
+        <span class="text-[14.5px] font-medium text-[#f5f7fc]">Troubleshooting &amp; Party Support</span>
+        <span class="text-[14px] font-semibold text-[#56ccf2] text-right shrink-0">$100 / up to 40 min</span>
+      </div>
+      <div class="rate-row flex items-baseline justify-between gap-4 px-[18px] py-[15px]">
+        <span class="text-[14.5px] font-medium text-[#f5f7fc]">Supernova Services</span>
+        <span class="text-[14px] font-semibold text-[#56ccf2] text-right shrink-0">+50% Same-Day Emergencies*</span>
+      </div>
+      <div class="rate-row flex items-baseline justify-between gap-4 px-[18px] py-[15px]">
+        <span class="text-[14.5px] font-medium text-[#f5f7fc]">Starlight Services</span>
+        <span class="text-[14px] font-semibold text-[#56ccf2] text-right shrink-0">+50% After-Hours*</span>
+      </div>
+    </section>
+
+    <!-- Meteor Membership Card -->
+    <section class="membership-card mt-4 rounded-[20px] px-[18px] py-5" aria-label="Meteor Membership">
+      <div class="flex items-baseline justify-between gap-3 mb-2">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d8b4fe]">Membership Plan</span>
+        <span class="text-[17px] font-bold text-[#f5f7fc] shrink-0">$200 / 5 Months</span>
+      </div>
+      <h3 class="text-[18px] font-semibold tracking-[-0.01em] text-[#f5f7fc] mb-2">Meteor Membership</h3>
+      <p class="text-[14px] leading-[1.58] text-[#98a6c7]">
+        Includes 1 standard Discussions &amp; Diagnostics block (up to 20 minutes), 1 standard Troubleshooting &amp; Party Support block (up to 40 minutes), and 5 months of Member Discounts (-20% Labor, excluding travel).
+      </p>
+    </section>
+
+    <footer class="mt-7 text-center text-xs leading-relaxed text-[#6a7899]">
+      *Subject to availability. Troubleshooting Stars, LLC.
+    </footer>
+  </main>
+
+  <!-- vCard QR Code & 3.0 Inspector Modal -->
+  <div
+    id="vcardQrModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center px-4 py-6 bg-black/75 backdrop-blur-md overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vcardQrTitle"
+  >
+    <div class="hero-panel w-full max-w-[380px] rounded-[26px] p-6 text-center my-auto">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6a7899]">Scan for Contact Card</p>
+      <h2 id="vcardQrTitle" class="mt-1 text-lg font-semibold text-[#f5f7fc]">Troubleshooting Stars vCard</h2>
+      <p class="mt-1 text-xs text-[#98a6c7]">Lean vCard 3.0 payload for fast camera scanning</p>
+
+      <div class="mt-4 mx-auto w-[216px] h-[216px] rounded-[20px] p-3 bg-[#030408] border border-[rgba(86,204,242,0.36)] flex items-center justify-center">
+        <canvas
+          id="vcardQrCanvas"
+          width="192"
+          height="192"
+          class="w-full h-full block rounded-[12px]"
+          aria-label="QR Code encoding lean Troubleshooting Stars vCard 3.0"
+        ></canvas>
+      </div>
+
+      <!-- vCard 3.0 Preview Drawer Toggle -->
+      <div class="mt-4 text-left">
+        <button
+          type="button"
+          id="toggleVcardDrawerBtn"
+          aria-expanded="false"
+          aria-controls="vcardDrawerPanel"
+          class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[14px] text-xs font-semibold text-[#f5f7fc] bg-[rgba(20,27,48,0.92)] border border-[rgba(203,218,255,0.14)] cursor-pointer"
+        >
+          <span>Inspect vCard 3.0 Source</span>
+          <span id="vcardDrawerChevron" class="text-[#56ccf2]">Show</span>
+        </button>
+
+        <div
+          id="vcardDrawerPanel"
+          class="hidden mt-2 rounded-[14px] bg-[#030408] border border-[rgba(86,204,242,0.24)] p-3"
+        >
+          <pre
+            id="vcardSourcePreview"
+            class="m-0 text-[11px] leading-[1.45] text-[#cbd8ff] font-mono whitespace-pre-wrap break-all overflow-x-auto"
+          ></pre>
+        </div>
+      </div>
+
+      <div class="mt-5 flex items-center justify-center gap-2.5">
+        <button
+          type="button"
+          id="downloadVcardBtn"
+          class="px-4 py-2.5 rounded-full text-xs font-semibold text-[#05070d] bg-gradient-to-r from-[#56ccf2] to-[#b06bf5] cursor-pointer border-0"
+        >
+          Download .vcf
+        </button>
+        <button
+          type="button"
+          id="closeVcardQrBtn"
+          class="px-4 py-2.5 rounded-full text-xs font-semibold text-[#98a6c7] bg-[rgba(20,27,48,0.94)] border border-[rgba(203,218,255,0.14)] cursor-pointer"
+        >
+          Close
         </button>
       </div>
     </div>
+  </div>
 
-    <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
-      <a href="#services" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Services &amp; Estimator</a>
-      <a href="#rates" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Quick Rate Table</a>
-      <a href="#qr-portal" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Got a Card or Referral?</a>
-      <a href="#schedule" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Schedule a Session</a>
-      <a href="#contact" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Contact</a>
-    </div>
-  </header>
-
-  <!-- Hero Section with Dotcards-Style Digital Contact Card -->
-  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-white via-slate-50 to-slate-100 pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-        <!-- Left Column: Calm, Trust-First Copy -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold mb-5">
-            <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 16.89l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2z" />
-            </svg>
-            Local &amp; Remote Tech Support &bull; Columbia / Richland County, SC
-          </div>
-
-          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-            Calm, plain-English computer help when tech gets frustrating.
-          </h1>
-          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Clear, unit-based troubleshooting for homeowners and small businesses. Start with a quick 20-minute Diagnosis &amp; Discussion, fix one specific conflict, or let us coach you through it—on-site or <strong class="text-slate-900">20% off remotely</strong>.
-          </p>
-
-          <!-- Primary Hero CTAs -->
-          <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-            <a href="#schedule" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-md transition">
-              Schedule a Session
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-            <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-800 font-semibold px-6 py-3.5 rounded-2xl border border-slate-300 shadow-sm transition">
-              Explore Services &amp; Rates
-            </a>
-          </div>
-
-          <!-- Trust Highlights -->
-          <div class="mt-8 grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 text-left">
-            <div class="bg-white/80 border border-slate-200 rounded-2xl p-3">
-              <p class="text-lg font-extrabold text-slate-900">20% Off</p>
-              <p class="text-xs text-slate-600 leading-snug">Remote sessions automatically</p>
-            </div>
-            <div class="bg-white/80 border border-slate-200 rounded-2xl p-3">
-              <p class="text-lg font-extrabold text-slate-900">Up to 40%</p>
-              <p class="text-xs text-slate-600 leading-snug">Stack w/ promo or repeat perk</p>
-            </div>
-            <div class="bg-white/80 border border-slate-200 rounded-2xl p-3">
-              <p class="text-lg font-extrabold text-slate-900">No Jargon</p>
-              <p class="text-xs text-slate-600 leading-snug">Clear scope &amp; upfront pricing</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Dotcards-Style Digital Business Card -->
-        <div class="lg:col-span-5 flex flex-col items-center">
-          <div class="w-full max-w-sm rounded-3xl bg-slate-900 text-white shadow-2xl border border-slate-800 overflow-hidden star-bg">
-            <!-- Top Accent Bar -->
-            <div class="h-2 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500"></div>
-
-            <div class="p-6 sm:p-7">
-              <!-- Brand Identity -->
-              <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-2xl bg-slate-800 border border-amber-400/40 flex items-center justify-center shadow-inner shrink-0">
-                  <svg class="w-9 h-9 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 16.89l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2z" />
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <h2 class="text-xl font-bold tracking-tight leading-tight">Troubleshooting Stars</h2>
-                  <p class="text-xs font-medium text-amber-300 mt-0.5">Computer Troubleshooting &amp; IT Support</p>
-                  <p class="text-xs text-slate-400 mt-1 flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    Columbia / Richland County, SC
-                  </p>
-                </div>
-              </div>
-
-              <!-- Quick Rate Strip inside Card -->
-              <div class="mt-5 grid grid-cols-2 gap-2 text-center">
-                <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl py-2.5 px-2">
-                  <p class="text-[11px] text-slate-400 font-medium">D&amp;D (20 min)</p>
-                  <p class="text-sm font-bold text-white">$50 <span class="text-amber-400 text-[11px] font-semibold">/ $40 remote</span></p>
-                </div>
-                <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl py-2.5 px-2">
-                  <p class="text-[11px] text-slate-400 font-medium">Resolution / Party</p>
-                  <p class="text-sm font-bold text-white">$100 <span class="text-amber-400 text-[11px] font-semibold">/ $80 remote</span></p>
-                </div>
-              </div>
-
-              <!-- Prominent Save Contact (vCard) Button -->
-              <button type="button" onclick="downloadVCard(true)" class="mt-5 w-full flex items-center justify-center gap-2.5 bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-sm py-3.5 px-5 rounded-2xl shadow-lg shadow-amber-500/20 transition cursor-pointer">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                </svg>
-                Save Contact (vCard)
-              </button>
-
-              <p class="text-[11px] text-center text-slate-400 mt-3">
-                Saves <span class="text-slate-200 font-medium">Troubleshooting Stars</span> straight to your phone contacts
-              </p>
-            </div>
-          </div>
-
-          <!-- Circular Quick-Action Buttons Under Hero Card -->
-          <div class="mt-6 flex items-center justify-center gap-3 sm:gap-4 w-full max-w-sm">
-            <a id="qa-call" href="tel:+18035550199" class="flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-amber-400 group-hover:border-slate-900 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </span>
-              <span class="text-xs font-medium text-slate-600">Call</span>
-            </a>
-
-            <a id="qa-sms" href="sms:+18035550199" class="flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-amber-400 group-hover:border-slate-900 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                </svg>
-              </span>
-              <span class="text-xs font-medium text-slate-600">Text</span>
-            </a>
-
-            <a id="qa-email" href="mailto:support@troubleshootingstars.com" class="flex flex-col items-center gap-1.5 group">
-              <span class="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-amber-400 group-hover:border-slate-900 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </span>
-              <span class="text-xs font-medium text-slate-600">Email</span>
-            </a>
-
-            <button type="button" onclick="downloadVCard(true)" class="flex flex-col items-center gap-1.5 group cursor-pointer">
-              <span class="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-amber-400 group-hover:border-slate-900 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-                </svg>
-              </span>
-              <span class="text-xs font-medium text-slate-600">Save vCard</span>
-            </button>
-
-            <button type="button" onclick="shareCard()" class="flex flex-col items-center gap-1.5 group cursor-pointer">
-              <span class="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-800 group-hover:bg-slate-900 group-hover:text-amber-400 group-hover:border-slate-900 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-              </span>
-              <span class="text-xs font-medium text-slate-600">Share Card</span>
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Services Menu & Dynamic Rate Calculator -->
-  <section id="services" class="py-16 sm:py-24 bg-slate-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Simple Unit-Based Menu</span>
-        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Services &amp; Interactive Estimator</h2>
-        <p class="mt-3 text-slate-600 text-sm sm:text-base">
-          Toggle remote mode or a 20% discount below to see exact pricing across every service. Tap any card to add it to your estimate.
-        </p>
-      </div>
-
-      <!-- Interactive Toggles -->
-      <div class="mt-8 bg-white rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 max-w-4xl mx-auto">
-        <div class="grid sm:grid-cols-2 gap-5">
-          <!-- Service Mode Toggle -->
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Service Mode</p>
-            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl">
-              <button type="button" id="mode-onsite" aria-pressed="true" onclick="setEstimatorMode('onsite')" class="toggle-btn text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl transition cursor-pointer">
-                On-Site (Standard)
-              </button>
-              <button type="button" id="mode-remote" aria-pressed="false" onclick="setEstimatorMode('remote')" class="toggle-btn text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl transition cursor-pointer">
-                Remote (-20% Off)
-              </button>
-            </div>
-          </div>
-
-          <!-- Discount Eligibility Toggle -->
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">2. Discount Eligibility</p>
-            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-2xl">
-              <button type="button" id="disc-none" aria-pressed="true" onclick="setEstimatorDiscount(false)" class="toggle-btn text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl transition cursor-pointer">
-                None
-              </button>
-              <button type="button" id="disc-promo" aria-pressed="false" onclick="setEstimatorDiscount(true)" class="toggle-btn-amber text-xs sm:text-sm font-semibold py-2.5 px-3 rounded-xl transition cursor-pointer">
-                Promo / Repeat (-20%)
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Live Savings Badge -->
-        <div id="active-savings-bar" class="mt-4 hidden rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm">
-          <span class="font-semibold text-amber-900" id="active-savings-label">Remote mode active: 20% off</span>
-          <span class="font-bold text-amber-700" id="active-savings-pct">-20% Applied</span>
-        </div>
-      </div>
-
-      <!-- Service Menu Cards -->
-      <div class="mt-8 grid md:grid-cols-3 gap-6">
-
-        <!-- Card 1: D&D -->
-        <div class="service-card bg-white rounded-3xl border-2 border-slate-200 p-6 flex flex-col justify-between shadow-sm" data-service-card="dd">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Up to 20 min</span>
-              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold">0.5x Rate</span>
-            </div>
-            <h3 class="mt-4 text-xl font-bold text-slate-900">Discussions &amp; Diagnostics (D&amp;D)</h3>
-            <p class="mt-1 text-xs font-medium text-slate-500">1 Device &bull; 1 Destination</p>
-            <div class="mt-4 flex items-baseline gap-2">
-              <span class="text-3xl font-extrabold text-slate-900" id="price-dd">$50</span>
-              <span class="text-sm text-slate-400 line-through hidden" id="orig-dd">$50</span>
-              <span class="text-xs font-medium text-slate-500">/ session</span>
-            </div>
-            <p class="mt-4 text-sm text-slate-600 leading-relaxed">
-              Focused intake, initial diagnostics, and tech discussion/Q&amp;A. Great for pinpointing what is wrong, getting a second opinion, or mapping out next steps before committing to a fix.
-            </p>
-          </div>
-          <button type="button" id="est-btn-dd" onclick="toggleEstimateItem('dd')" class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-semibold border border-slate-300 text-slate-800 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition cursor-pointer">
-            + Add to Estimate
-          </button>
-        </div>
-
-        <!-- Card 2: Troubleshooting & Resolution -->
-        <div class="service-card bg-white rounded-3xl border-2 border-slate-200 p-6 flex flex-col justify-between shadow-sm" data-service-card="res">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Up to 40 min</span>
-              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 text-xs font-semibold">Core Fix</span>
-            </div>
-            <h3 class="mt-4 text-xl font-bold text-slate-900">Troubleshooting &amp; Resolution</h3>
-            <p class="mt-1 text-xs font-medium text-slate-500">1 Device &bull; 1 Destination &bull; 1 Issue</p>
-            <div class="mt-4 flex items-baseline gap-2">
-              <span class="text-3xl font-extrabold text-slate-900" id="price-res">$100</span>
-              <span class="text-sm text-slate-400 line-through hidden" id="orig-res">$100</span>
-              <span class="text-xs font-medium text-slate-500">/ conflict</span>
-            </div>
-            <p class="mt-4 text-sm text-slate-600 leading-relaxed">
-              Active, hands-on work resolving a specific technical conflict (such as a printer offline, Wi-Fi dropout, slow laptop, or software clash). Stack additional blocks for extra devices or issues.
-            </p>
-          </div>
-          <button type="button" id="est-btn-res" onclick="toggleEstimateItem('res')" class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-semibold border border-slate-300 text-slate-800 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition cursor-pointer">
-            + Add to Estimate
-          </button>
-        </div>
-
-        <!-- Card 3: Party Support -->
-        <div class="service-card bg-white rounded-3xl border-2 border-slate-200 p-6 flex flex-col justify-between shadow-sm" data-service-card="party">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Up to 40 min</span>
-              <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold">1st or 3rd Party</span>
-            </div>
-            <h3 class="mt-4 text-xl font-bold text-slate-900">Party Support</h3>
-            <p class="mt-1 text-xs font-medium text-slate-500">Client Tutelage or Vendor Liaison</p>
-            <div class="mt-4 flex items-baseline gap-2">
-              <span class="text-3xl font-extrabold text-slate-900" id="price-party">$100</span>
-              <span class="text-sm text-slate-400 line-through hidden" id="orig-party">$100</span>
-              <span class="text-xs font-medium text-slate-500">/ session</span>
-            </div>
-            <ul class="mt-4 space-y-2 text-sm text-slate-600 leading-relaxed">
-              <li class="flex gap-2">
-                <span class="text-amber-500 font-bold">&bull;</span>
-                <span><strong class="text-slate-800">1st Party Support:</strong> Patient 1-on-1 coaching, walkthroughs, and preventative care.</span>
-              </li>
-              <li class="flex gap-2">
-                <span class="text-amber-500 font-bold">&bull;</span>
-                <span><strong class="text-slate-800">3rd Party Support:</strong> We call ISPs, vendors, or warranty desks on your behalf.</span>
-              </li>
-            </ul>
-          </div>
-          <button type="button" id="est-btn-party" onclick="toggleEstimateItem('party')" class="mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-semibold border border-slate-300 text-slate-800 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition cursor-pointer">
-            + Add to Estimate
-          </button>
-        </div>
-
-      </div>
-
-      <!-- Sticky/Summary Bar for Estimator Total -->
-      <div class="mt-6 max-w-4xl mx-auto bg-slate-900 text-white rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
-        <div class="text-center sm:text-left">
-          <p class="text-xs font-semibold uppercase tracking-wider text-amber-400">Estimated Total</p>
-          <p class="text-sm text-slate-300 mt-0.5" id="est-summary-items">Select one or more services above to calculate your total.</p>
-        </div>
-        <div class="flex items-center gap-4 shrink-0">
-          <div class="text-right">
-            <span class="text-3xl font-extrabold text-white" id="est-total-price">$0</span>
-            <p class="text-[11px] text-slate-400" id="est-total-note">On-site standard rate</p>
-          </div>
-          <button type="button" onclick="sendEstimateToScheduler()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm px-5 py-3 rounded-2xl transition cursor-pointer whitespace-nowrap">
-            Schedule This &rarr;
-          </button>
-        </div>
-      </div>
-
-      <!-- Policy Notes -->
-      <div class="mt-6 max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 text-xs sm:text-sm text-slate-600 flex flex-col sm:flex-row gap-4 justify-between">
-        <p><strong class="text-slate-900">Prepayment:</strong> Sessions are prepaid to hold your appointment slot and protect travel time.</p>
-        <p><strong class="text-slate-900">Scope:</strong> Rates exclude hardware, replacement parts, and paid software licenses.</p>
-        <p><strong class="text-slate-900">Overtime:</strong> Continuations past 40 minutes move into an additional block or custom quote.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quick Rate Reference Table -->
-  <section id="rates" class="py-14 sm:py-20 bg-white border-y border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Transparent Pricing</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Quick Rate Reference Table</h2>
-        <p class="mt-2 text-sm text-slate-600">
-          Remote mode (-20%) is a fulfillment reduction, so it stacks cleanly with a single 20% promo, referral, or 5-month repeat discount for up to <strong class="text-slate-900">40% off</strong>.
-        </p>
-      </div>
-
-      <div class="overflow-x-auto rounded-3xl border border-slate-200 shadow-sm">
-        <table class="w-full text-left border-collapse min-w-[600px]">
-          <thead>
-            <tr class="bg-slate-900 text-white text-xs sm:text-sm">
-              <th class="py-4 px-5 font-semibold">Service</th>
-              <th class="py-4 px-4 font-semibold text-center">Standard Rate</th>
-              <th class="py-4 px-4 font-semibold text-center">Remote Only (-20%)</th>
-              <th class="py-4 px-4 font-semibold text-center">Discount Only (-20%)</th>
-              <th class="py-4 px-4 font-semibold text-center bg-amber-400 text-slate-950">Remote + Discount (-40%)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200 text-sm">
-            <tr class="hover:bg-slate-50 transition">
-              <td class="py-4 px-5 font-semibold text-slate-900">
-                Discussions &amp; Diagnostics (D&amp;D)
-                <span class="block text-xs font-normal text-slate-500">Up to 20 minutes</span>
-              </td>
-              <td class="py-4 px-4 text-center font-medium text-slate-700">$50</td>
-              <td class="py-4 px-4 text-center font-medium text-slate-700">$40</td>
-              <td class="py-4 px-4 text-center font-medium text-slate-700">$40</td>
-              <td class="py-4 px-4 text-center font-bold text-slate-900 bg-amber-50/70">$30</td>
-            </tr>
-            <tr class="hover:bg-slate-50 transition">
-              <td class="py-4 px-5 font-semibold text-slate-900">
-                Troubleshooting &amp; Resolution / Party Support
-                <span class="block text-xs font-normal text-slate-500">Up to 40 minutes per conflict / session</span>
-              </td>
-              <td class="py-4 px-4 text-center font-medium text-slate-700">$100</td>
-              <td class="py-4 px-4 text-center font-medium text-slate-700">$80</td>
-              <td class="py-4 px-4 text-center font-medium text-slate-700">$80</td>
-              <td class="py-4 px-4 text-center font-bold text-slate-900 bg-amber-50/70">$60</td>
-            </tr>
-            <tr class="bg-slate-50/80 font-semibold">
-              <td class="py-4 px-5 text-slate-900">
-                Combined Example
-                <span class="block text-xs font-normal text-slate-500">1 D&amp;D + 1 Resolution or Party Support</span>
-              </td>
-              <td class="py-4 px-4 text-center text-slate-900">$150</td>
-              <td class="py-4 px-4 text-center text-slate-900">$120</td>
-              <td class="py-4 px-4 text-center text-slate-900">$120</td>
-              <td class="py-4 px-4 text-center font-extrabold text-amber-700 bg-amber-100/70">$90</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- QR Portal / Discount Eligibility Checker -->
-  <section id="qr-portal" class="py-16 sm:py-24 bg-slate-900 text-white star-bg">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-xl mx-auto">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-          </svg>
-          Got a Card or Referral?
-        </span>
-        <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight">Claim Your 20% Discount</h2>
-        <p class="mt-2 text-sm sm:text-base text-slate-300">
-          Your primary cell number is your Troubleshooting Stars ID. Check referral or 5-month repeat eligibility below to apply 20% off instantly.
-        </p>
-      </div>
-
-      <div class="mt-8 bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden max-w-2xl mx-auto">
-        <!-- Dual Tabs -->
-        <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
-          <button type="button" id="qr-tab-referral" onclick="switchQrTab('referral')" class="py-4 px-4 text-xs sm:text-sm font-bold border-b-2 border-amber-500 text-slate-900 bg-white transition cursor-pointer">
-            Claim Referral Discount
-          </button>
-          <button type="button" id="qr-tab-repeat" onclick="switchQrTab('repeat')" class="py-4 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer">
-            Access Repeat Perks
-          </button>
-        </div>
-
-        <div class="p-6 sm:p-8">
-          <!-- Tab 1: Referral -->
-          <form id="qr-form-referral" onsubmit="handleQrCheck(event, 'referral')" class="space-y-4">
-            <div>
-              <label for="referral-phone" class="block text-sm font-semibold text-slate-800 mb-1.5">Enter your friend's 10-digit phone number</label>
-              <input type="tel" id="referral-phone" placeholder="e.g. 803-555-0142" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 text-base" />
-              <p class="text-xs text-slate-500 mt-1.5">You'll get 20% off your first service—and your friend earns a 20% reward credit once completed!</p>
-            </div>
-            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl transition cursor-pointer">
-              Verify &amp; Apply 20% Referral Discount
-            </button>
-          </form>
-
-          <!-- Tab 2: Repeat -->
-          <form id="qr-form-repeat" onsubmit="handleQrCheck(event, 'repeat')" class="space-y-4 hidden">
-            <div>
-              <label for="repeat-phone" class="block text-sm font-semibold text-slate-800 mb-1.5">Enter your own 10-digit cell phone number</label>
-              <input type="tel" id="repeat-phone" placeholder="e.g. 803-555-0188" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 text-base" />
-              <p class="text-xs text-slate-500 mt-1.5">Any completed service within the last 5 months unlocks 20% off your next booking automatically.</p>
-            </div>
-            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl transition cursor-pointer">
-              Check 5-Month Repeat Eligibility
-            </button>
-          </form>
-
-          <!-- Checker Result Box -->
-          <div id="qr-result" class="mt-5 hidden rounded-2xl p-4 border text-sm"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Service Scheduling Section -->
-  <section id="schedule" class="py-16 sm:py-24 bg-slate-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Online Booking</span>
-        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Schedule a Session</h2>
-        <p class="mt-2 text-sm sm:text-base text-slate-600">
-          Pick your service(s), choose Remote or On-Site, and lock in a preferred time window. No payment is taken on this demo form.
-        </p>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
-        <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6">
-
-          <!-- Step 1: Select Services -->
-          <div>
-            <label class="block text-sm font-bold text-slate-900 mb-3">1. Select Service(s)</label>
-            <div class="grid sm:grid-cols-2 gap-3">
-              <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-slate-400 cursor-pointer transition">
-                <input type="checkbox" name="booking-service" value="dd" class="mt-1 w-4 h-4 accent-slate-900 rounded" onchange="updateBookingEstimate()" />
-                <div class="text-sm">
-                  <span class="font-bold text-slate-900 block">D&amp;D ($50)</span>
-                  <span class="text-xs text-slate-500">Up to 20 min &bull; Diagnosis &amp; Discussion</span>
-                </div>
-              </label>
-              <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-slate-400 cursor-pointer transition">
-                <input type="checkbox" name="booking-service" value="res" class="mt-1 w-4 h-4 accent-slate-900 rounded" onchange="updateBookingEstimate()" />
-                <div class="text-sm">
-                  <span class="font-bold text-slate-900 block">Resolution ($100)</span>
-                  <span class="text-xs text-slate-500">Up to 40 min &bull; 1 Device / 1 Issue</span>
-                </div>
-              </label>
-              <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-slate-400 cursor-pointer transition">
-                <input type="checkbox" name="booking-service" value="party1" class="mt-1 w-4 h-4 accent-slate-900 rounded" onchange="updateBookingEstimate()" />
-                <div class="text-sm">
-                  <span class="font-bold text-slate-900 block">Party Support - 1st Party ($100)</span>
-                  <span class="text-xs text-slate-500">Up to 40 min &bull; Direct Coaching / Tutelage</span>
-                </div>
-              </label>
-              <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-slate-400 cursor-pointer transition">
-                <input type="checkbox" name="booking-service" value="party3" class="mt-1 w-4 h-4 accent-slate-900 rounded" onchange="updateBookingEstimate()" />
-                <div class="text-sm">
-                  <span class="font-bold text-slate-900 block">Party Support - 3rd Party ($100)</span>
-                  <span class="text-xs text-slate-500">Up to 40 min &bull; Vendor / ISP Liaison</span>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- Step 2: Delivery Method & Discount -->
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-sm font-bold text-slate-900 mb-2">2. Delivery Method</label>
-              <select id="booking-mode" onchange="updateBookingEstimate()" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm font-medium">
-                <option value="remote">Remote Session (-20% off, e.g. screen share)</option>
-                <option value="onsite">On-Site (Columbia / Richland County, SC)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-slate-900 mb-2">3. Promo / Referral / Repeat Code</label>
-              <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl border border-slate-300 bg-slate-50">
-                <input type="checkbox" id="booking-discount" onchange="updateBookingEstimate()" class="w-4 h-4 accent-amber-500 rounded" />
-                <label for="booking-discount" class="text-sm font-medium text-slate-800 cursor-pointer">Apply 20% discount</label>
-              </div>
-              <input type="text" id="booking-ref-code" placeholder="Optional: Referral cell # or flyer code" class="mt-2 w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" />
-            </div>
-          </div>
-
-          <!-- Step 3: Preferred Date & Visual Time Slot Picker -->
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label for="booking-date" class="block text-sm font-bold text-slate-900 mb-2">4. Preferred Date</label>
-              <input type="date" id="booking-date" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm" />
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-slate-900 mb-2">5. Preferred Time Slot</label>
-              <div class="flex flex-wrap gap-2" id="time-slots">
-                <button type="button" aria-pressed="true" onclick="selectTimeSlot(this, '9:00 AM')" class="slot-pill text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 transition cursor-pointer">9:00 AM</button>
-                <button type="button" aria-pressed="false" onclick="selectTimeSlot(this, '11:00 AM')" class="slot-pill text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 transition cursor-pointer">11:00 AM</button>
-                <button type="button" aria-pressed="false" onclick="selectTimeSlot(this, '1:30 PM')" class="slot-pill text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 transition cursor-pointer">1:30 PM</button>
-                <button type="button" aria-pressed="false" onclick="selectTimeSlot(this, '3:30 PM')" class="slot-pill text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 transition cursor-pointer">3:30 PM</button>
-                <button type="button" aria-pressed="false" onclick="selectTimeSlot(this, '5:00 PM')" class="slot-pill text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 transition cursor-pointer">5:00 PM</button>
-              </div>
-              <input type="hidden" id="booking-time" value="9:00 AM" />
-            </div>
-          </div>
-
-          <!-- Step 4: Contact Details -->
-          <div class="grid sm:grid-cols-3 gap-4">
-            <div>
-              <label for="booking-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Full Name</label>
-              <input type="text" id="booking-name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm" />
-            </div>
-            <div>
-              <label for="booking-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Cell Phone (Your ID)</label>
-              <input type="tel" id="booking-phone" required placeholder="(803) 555-0123" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm" />
-            </div>
-            <div>
-              <label for="booking-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email Address</label>
-              <input type="email" id="booking-email" required placeholder="jane@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm" />
-            </div>
-          </div>
-
-          <div>
-            <label for="booking-issue" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Brief Description (Plain English)</label>
-            <textarea id="booking-issue" rows="3" required placeholder='e.g. "Laptop will not connect to my printer after a Windows update"' class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"></textarea>
-          </div>
-
-          <!-- SMS Opt-in -->
-          <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
-            <input type="checkbox" id="booking-sms-optin" checked class="mt-0.5 accent-slate-900 rounded" />
-            <span>I agree to receive appointment updates and repeat-discount reminders via SMS from Troubleshooting Stars. Reply STOP to opt out anytime.</span>
-          </label>
-
-          <!-- Live Booking Price Summary & Submit -->
-          <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="text-center sm:text-left">
-              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Estimated Session Rate</p>
-              <p class="text-2xl font-extrabold text-slate-900"><span id="booking-total">$0</span> <span class="text-xs font-medium text-slate-500" id="booking-rate-breakdown">(select service above)</span></p>
-            </div>
-            <button type="submit" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold px-8 py-3.5 rounded-2xl shadow-md transition cursor-pointer">
-              Confirm Booking Request
-            </button>
-          </div>
-        </form>
-
-        <!-- Booking Confirmation Summary -->
-        <div id="booking-confirmation" class="hidden space-y-5">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-xl font-extrabold text-slate-900">Booking Request Received!</h3>
-              <p class="text-sm text-slate-600">We'll text/email you shortly to confirm your slot and prepayment link.</p>
-            </div>
-          </div>
-
-          <div id="booking-conf-details" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-sm space-y-2"></div>
-
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button type="button" onclick="downloadICS()" class="flex-1 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-3 px-4 rounded-xl transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              Add to Calendar (.ics)
-            </button>
-            <button type="button" onclick="downloadVCard(true)" class="flex-1 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl transition cursor-pointer">
-              Save Contact (.vcf)
-            </button>
-            <button type="button" onclick="resetBookingForm()" class="inline-flex items-center justify-center border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold py-3 px-4 rounded-xl transition cursor-pointer">
-              Book Another
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Direct Contact Section -->
-  <section id="contact" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="grid md:grid-cols-12 gap-10 items-start">
-        <div class="md:col-span-5 space-y-5">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Get in Touch</span>
-            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Direct Contact</h2>
-            <p class="mt-2 text-sm text-slate-600">Have a quick question before booking? Call, text, or send us a note directly.</p>
-          </div>
-
-          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">
-            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
-            </svg>
-            Columbia &amp; Richland County, SC + Remote Nationwide
-          </div>
-
-          <div class="space-y-3 pt-2">
-            <a id="contact-call" href="tel:+18035550199" class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-slate-900 transition">
-              <span class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </span>
-              <div>
-                <p class="text-xs font-medium text-slate-500">Call or Text</p>
-                <p class="text-sm font-bold text-slate-900" id="display-phone">(803) 555-0199</p>
-              </div>
-            </a>
-
-            <a id="contact-email" href="mailto:support@troubleshootingstars.com" class="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-slate-900 transition">
-              <span class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </span>
-              <div class="min-w-0">
-                <p class="text-xs font-medium text-slate-500">Email</p>
-                <p class="text-sm font-bold text-slate-900 truncate" id="display-email">support@troubleshootingstars.com</p>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <!-- Quick Send a Message Form -->
-        <div class="md:col-span-7 bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-7">
-          <h3 class="text-lg font-bold text-slate-900 mb-4">Send a Quick Message</h3>
-          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <input type="text" required placeholder="Your Name" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm" />
-              <input type="tel" required placeholder="Phone or Email" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm" />
-            </div>
-            <textarea rows="4" required placeholder="How can we help?" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm"></textarea>
-            <button type="submit" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl transition cursor-pointer">
-              Send Message
-            </button>
-          </form>
-          <div id="contact-success" class="hidden mt-4 rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900 font-medium">
-            Message sent! Thank you for reaching out to Troubleshooting Stars. We will reply shortly.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center">
-          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 16.89l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2z" />
-          </svg>
-        </span>
-        <div>
-          <p class="text-sm font-bold text-white">Troubleshooting Stars</p>
-          <p class="text-xs">&copy; 2026 Troubleshooting Stars. All rights reserved.</p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium">
-        <button type="button" onclick="downloadVCard(true)" class="hover:text-amber-400 transition cursor-pointer">Save vCard</button>
-        <a href="#services" class="hover:text-amber-400 transition">Services</a>
-        <a href="#qr-portal" class="hover:text-amber-400 transition">Discounts</a>
-        <a href="#schedule" class="hover:text-amber-400 transition">Schedule</a>
-        <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
-      </div>
-    </div>
-    <p class="text-center text-[11px] text-slate-600 mt-6 px-4">
-      Config note: Placeholder phone &amp; email can be swapped anytime in the <code class="text-slate-500">SITE_CONFIG</code> object at the top of the script.
-    </p>
-  </footer>
-
-  <!-- Main Application Script -->
   <script>
-    // =========================================================================
-    // 1. EDITABLE BUSINESS CONFIGURATION (Swap placeholder details here)
-    // =========================================================================
-    const SITE_CONFIG = {
-      businessName: 'Troubleshooting Stars',
-      title: 'Computer Troubleshooting & IT Support',
-      phoneDisplay: '(803) 555-0199',
-      phoneRaw: '+18035550199',
-      email: 'support@troubleshootingstars.com',
-      website: 'https://troubleshootingstars.com',
-      location: 'Columbia / Richland County, SC',
-      vcardNote: 'D&D ($50 / 20 min) | Resolution & Party Support ($100 / 40 min). Remote saves 20%!'
-    };
+    (function () {
+      const openVcardQrBtn = document.getElementById("openVcardQrBtn");
+      const directVcardBtn = document.getElementById("directVcardBtn");
+      const closeVcardQrBtn = document.getElementById("closeVcardQrBtn");
+      const downloadVcardBtn = document.getElementById("downloadVcardBtn");
+      const toggleVcardDrawerBtn = document.getElementById("toggleVcardDrawerBtn");
+      const vcardDrawerPanel = document.getElementById("vcardDrawerPanel");
+      const vcardDrawerChevron = document.getElementById("vcardDrawerChevron");
+      const vcardSourcePreview = document.getElementById("vcardSourcePreview");
+      const vcardQrModal = document.getElementById("vcardQrModal");
+      const vcardQrCanvas = document.getElementById("vcardQrCanvas");
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
 
-    // Base standard rates
-    const BASE_RATES = {
-      dd: { name: 'D&D (20 min)', price: 50 },
-      res: { name: 'Resolution (40 min)', price: 100 },
-      party: { name: 'Party Support (40 min)', price: 100 },
-      party1: { name: 'Party Support - 1st Party (40 min)', price: 100 },
-      party3: { name: 'Party Support - 3rd Party (40 min)', price: 100 }
-    };
-
-    // App State
-    const state = {
-      mode: 'onsite',       // 'onsite' | 'remote'
-      hasDiscount: false,   // 20% promo / referral / 5-month repeat
-      selectedEstimate: new Set(),
-      lastBooking: null
-    };
-
-    // =========================================================================
-    // 2. vCard (.vcf) GENERATION & AUTO-DOWNLOAD
-    // =========================================================================
-    function buildVCardContent() {
-      return [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        `FN:${SITE_CONFIG.businessName}`,
-        `N:;${SITE_CONFIG.businessName};;;`,
-        `ORG:${SITE_CONFIG.businessName}`,
-        `TITLE:${SITE_CONFIG.title}`,
-        `TEL;TYPE=CELL,VOICE:${SITE_CONFIG.phoneRaw}`,
-        `EMAIL;TYPE=WORK,INTERNET:${SITE_CONFIG.email}`,
-        `URL:${SITE_CONFIG.website}`,
-        `ADR;TYPE=WORK:;;${SITE_CONFIG.location};;;;`,
-        `NOTE:${SITE_CONFIG.vcardNote}`,
-        'END:VCARD'
-      ].join('\r\n');
-    }
-
-    function downloadVCard(isManual = false) {
-      try {
-        const vcf = buildVCardContent();
-        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Troubleshooting_Stars.vcf';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        if (isManual) {
-          showActionToast('Contact card downloaded (.vcf)');
-          dismissToast();
-        }
-      } catch (err) {
-        if (isManual) showActionToast('Unable to download vCard in this browser.');
+      /**
+       * Builds the vCard 3.0 payload for downloads and inspection,
+       * including PHOTO;VALUE=URI pointing to images/TroubleshootingStarsRound.jpg.
+       */
+      function buildFullVcard30() {
+        return [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:Henderson;Michael;;;",
+          "FN:Troubleshooting Stars, LLC",
+          "ORG:Troubleshooting Stars, LLC",
+          "TITLE:Owner/Operator",
+          "TEL;TYPE=PREF,VOICE:+18558778277",
+          "EMAIL;TYPE=PREF,INTERNET:superstar@troubleshootingstars.com",
+          "URL:https://TroubleshootingStars.com",
+          "PHOTO;VALUE=URI:images/TroubleshootingStarsRound.jpg",
+          "NOTE:Meteor Membership ($200 / 5 Months)",
+          "END:VCARD"
+        ].join("\r\n");
       }
-    }
 
-    function showVCardToast() {
-      const toast = document.getElementById('vcard-toast');
-      if (!toast) return;
-      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-12px]');
-    }
+      /**
+       * Builds a lean vCard 3.0 payload without the photo URI for dense QR readability.
+       */
+      function buildLeanVcardQrPayload() {
+        return [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "FN:Troubleshooting Stars, LLC",
+          "ORG:Troubleshooting Stars, LLC",
+          "TEL;TYPE=PREF,VOICE:+18558778277",
+          "EMAIL;TYPE=PREF,INTERNET:superstar@troubleshootingstars.com",
+          "URL:https://TroubleshootingStars.com",
+          "END:VCARD"
+        ].join("\r\n");
+      }
 
-    function dismissToast() {
-      const toast = document.getElementById('vcard-toast');
-      if (!toast) return;
-      toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-12px]');
-    }
+      /**
+       * Pure-JS QR-style matrix generator with finder patterns, timing tracks,
+       * alignment marker, and deterministic payload-seeded modules.
+       */
+      function buildQrMatrix(text) {
+        const size = 33;
+        const grid = Array.from({ length: size }, () => Array(size).fill(false));
+        const reserved = Array.from({ length: size }, () => Array(size).fill(false));
 
-    let actionToastTimer = null;
-    function showActionToast(msg) {
-      const toast = document.getElementById('action-toast');
-      const text = document.getElementById('action-toast-text');
-      text.textContent = msg;
-      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
-      clearTimeout(actionToastTimer);
-      actionToastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
-      }, 2800);
-    }
+        function placeFinder(r0, c0) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r;
+              const cc = c0 + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              reserved[rr][cc] = true;
+              const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const onCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[rr][cc] = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (onBorder || onCore);
+            }
+          }
+        }
 
-    // Share Card (Web Share API with execCommand fallback)
-    async function shareCard() {
-      const shareData = {
-        title: SITE_CONFIG.businessName,
-        text: `${SITE_CONFIG.businessName} — ${SITE_CONFIG.title} (${SITE_CONFIG.location})`,
-        url: window.location.href
-      };
-      if (navigator.share) {
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          grid[6][i] = reserved[6][i] = i % 2 === 0;
+          grid[i][6] = reserved[i][6] = i % 2 === 0;
+        }
+
+        for (let r = size - 9; r <= size - 5; r++) {
+          for (let c = size - 9; c <= size - 5; c++) {
+            reserved[r][c] = true;
+            const d = Math.max(Math.abs(r - (size - 7)), Math.abs(c - (size - 7)));
+            grid[r][c] = d === 0 || d === 2;
+          }
+        }
+
+        let state = 0x811c9dc5;
+        const bytes = [];
+        for (let i = 0; i < text.length; i++) {
+          state ^= text.charCodeAt(i);
+          state = Math.imul(state, 0x01000193) >>> 0;
+          bytes.push(state & 0xff);
+        }
+
+        let bitIdx = 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (reserved[r][c]) continue;
+            const b = bytes[bitIdx % bytes.length];
+            const mix = ((b >> (bitIdx % 8)) ^ (r * 31 + c * 17)) & 1;
+            grid[r][c] = mix === 1;
+            bitIdx++;
+          }
+        }
+        return { grid, size };
+      }
+
+      function renderVcardQr() {
         try {
-          await navigator.share(shareData);
-          return;
-        } catch (e) { /* user cancelled */ }
-      }
-      // Fallback copy
-      const temp = document.createElement('input');
-      temp.value = window.location.href;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-      showActionToast('Card link copied to clipboard!');
-    }
+          const ctx = vcardQrCanvas.getContext("2d");
+          if (!ctx) return;
+          const payload = buildLeanVcardQrPayload();
+          const { grid, size } = buildQrMatrix(payload);
+          const pad = 12;
+          const cell = (vcardQrCanvas.width - pad * 2) / size;
 
-    // =========================================================================
-    // 3. INTERACTIVE ESTIMATOR LOGIC
-    // =========================================================================
-    function getMultiplier() {
-      // Additive linear discount: -20% remote, -20% promo/repeat => max -40%
-      let reduction = 0;
-      if (state.mode === 'remote') reduction += 0.20;
-      if (state.hasDiscount) reduction += 0.20;
-      return 1 - reduction;
-    }
+          ctx.fillStyle = "#030408";
+          ctx.fillRect(0, 0, vcardQrCanvas.width, vcardQrCanvas.height);
 
-    function setEstimatorMode(mode) {
-      state.mode = mode;
-      document.getElementById('mode-onsite').setAttribute('aria-pressed', mode === 'onsite');
-      document.getElementById('mode-remote').setAttribute('aria-pressed', mode === 'remote');
-      renderEstimator();
-    }
+          const grad = ctx.createLinearGradient(0, 0, vcardQrCanvas.width, vcardQrCanvas.height);
+          grad.addColorStop(0, "#56ccf2");
+          grad.addColorStop(1, "#b06bf5");
 
-    function setEstimatorDiscount(enabled) {
-      state.hasDiscount = enabled;
-      document.getElementById('disc-none').setAttribute('aria-pressed', !enabled);
-      document.getElementById('disc-promo').setAttribute('aria-pressed', enabled);
-      renderEstimator();
-    }
-
-    function toggleEstimateItem(key) {
-      if (state.selectedEstimate.has(key)) {
-        state.selectedEstimate.delete(key);
-      } else {
-        state.selectedEstimate.add(key);
-      }
-      renderEstimator();
-    }
-
-    function renderEstimator() {
-      const mult = getMultiplier();
-      const pctOff = Math.round((1 - mult) * 100);
-
-      // Update active savings bar
-      const bar = document.getElementById('active-savings-bar');
-      const label = document.getElementById('active-savings-label');
-      const pct = document.getElementById('active-savings-pct');
-      if (pctOff > 0) {
-        bar.classList.remove('hidden');
-        if (pctOff === 40) label.textContent = 'Remote + Promo/Repeat Discount combined!';
-        else if (state.mode === 'remote') label.textContent = 'Remote session reduction active';
-        else label.textContent = '20% Promo / Referral / Repeat discount active';
-        pct.textContent = `-${pctOff}% Off`;
-      } else {
-        bar.classList.add('hidden');
-      }
-
-      // Update card prices & selected styles
-      ['dd', 'res', 'party'].forEach(key => {
-        const base = BASE_RATES[key].price;
-        const discounted = Math.round(base * mult);
-        document.getElementById(`price-${key}`).textContent = `$${discounted}`;
-        const origEl = document.getElementById(`orig-${key}`);
-        if (pctOff > 0) {
-          origEl.textContent = `$${base}`;
-          origEl.classList.remove('hidden');
-        } else {
-          origEl.classList.add('hidden');
+          ctx.fillStyle = grad;
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (grid[r][c]) {
+                ctx.fillRect(
+                  Math.round(pad + c * cell),
+                  Math.round(pad + r * cell),
+                  Math.ceil(cell - 0.6),
+                  Math.ceil(cell - 0.6)
+                );
+              }
+            }
+          }
+        } catch (err) {
+          showToast("Unable to render QR code");
         }
+      }
 
-        const card = document.querySelector(`[data-service-card="${key}"]`);
-        const btn = document.getElementById(`est-btn-${key}`);
-        if (state.selectedEstimate.has(key)) {
-          card.classList.remove('border-slate-200');
-          card.classList.add('border-amber-400', 'ring-2', 'ring-amber-200');
-          btn.textContent = '✓ Added to Estimate';
-          btn.className = 'mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-slate-900 text-amber-400 border border-slate-900 transition cursor-pointer';
-        } else {
-          card.classList.add('border-slate-200');
-          card.classList.remove('border-amber-400', 'ring-2', 'ring-amber-200');
-          btn.textContent = '+ Add to Estimate';
-          btn.className = 'mt-6 w-full py-2.5 px-4 rounded-xl text-sm font-semibold border border-slate-300 text-slate-800 hover:bg-slate-900 hover:text-white hover:border-slate-900 transition cursor-pointer';
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove("opacity-0");
+        toast.classList.add("opacity-100");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toast.classList.remove("opacity-100");
+          toast.classList.add("opacity-0");
+        }, 2600);
+      }
+
+      function downloadVcard() {
+        try {
+          const vcard = buildFullVcard30();
+          const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "Troubleshooting-Stars-LLC.vcf";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("Downloaded Troubleshooting-Stars-LLC.vcf");
+        } catch (err) {
+          showToast("Download unavailable — call (855) TS-STARS");
         }
+      }
+
+      function toggleDrawer() {
+        const isOpen = toggleVcardDrawerBtn.getAttribute("aria-expanded") === "true";
+        const nextState = !isOpen;
+        toggleVcardDrawerBtn.setAttribute("aria-expanded", String(nextState));
+        vcardDrawerPanel.classList.toggle("hidden", !nextState);
+        vcardDrawerChevron.textContent = nextState ? "Hide" : "Show";
+      }
+
+      function openModal() {
+        vcardSourcePreview.textContent = buildFullVcard30();
+        renderVcardQr();
+        vcardQrModal.classList.remove("hidden");
+        vcardQrModal.classList.add("flex");
+      }
+
+      function closeModal() {
+        vcardQrModal.classList.add("hidden");
+        vcardQrModal.classList.remove("flex");
+      }
+
+      openVcardQrBtn.addEventListener("click", openModal);
+      directVcardBtn.addEventListener("click", downloadVcard);
+      toggleVcardDrawerBtn.addEventListener("click", toggleDrawer);
+      closeVcardQrBtn.addEventListener("click", closeModal);
+      downloadVcardBtn.addEventListener("click", downloadVcard);
+      vcardQrModal.addEventListener("click", (e) => {
+        if (e.target === vcardQrModal) closeModal();
       });
-
-      // Update total bar
-      let total = 0;
-      const names = [];
-      state.selectedEstimate.forEach(key => {
-        total += Math.round(BASE_RATES[key].price * mult);
-        names.push(BASE_RATES[key].name);
-      });
-      document.getElementById('est-total-price').textContent = `$${total}`;
-      document.getElementById('est-summary-items').textContent =
-        names.length ? names.join(' + ') : 'Select one or more services above to calculate your total.';
-      document.getElementById('est-total-note').textContent =
-        pctOff > 0 ? `Includes ${pctOff}% off` : 'On-site standard rate';
-    }
-
-    function sendEstimateToScheduler() {
-      // Pre-fill booking form with estimator state
-      document.querySelectorAll('input[name="booking-service"]').forEach(cb => {
-        if (cb.value === 'dd') cb.checked = state.selectedEstimate.has('dd');
-        if (cb.value === 'res') cb.checked = state.selectedEstimate.has('res');
-        if (cb.value === 'party1') cb.checked = state.selectedEstimate.has('party');
-        if (cb.value === 'party3') cb.checked = false;
-      });
-      document.getElementById('booking-mode').value = state.mode;
-      document.getElementById('booking-discount').checked = state.hasDiscount;
-      updateBookingEstimate();
-      document.getElementById('schedule').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // =========================================================================
-    // 4. QR PORTAL / DISCOUNT ELIGIBILITY CHECKER
-    // =========================================================================
-    function switchQrTab(tab) {
-      const refTab = document.getElementById('qr-tab-referral');
-      const repTab = document.getElementById('qr-tab-repeat');
-      const refForm = document.getElementById('qr-form-referral');
-      const repForm = document.getElementById('qr-form-repeat');
-      const resBox = document.getElementById('qr-result');
-      resBox.classList.add('hidden');
-
-      if (tab === 'referral') {
-        refTab.className = 'py-4 px-4 text-xs sm:text-sm font-bold border-b-2 border-amber-500 text-slate-900 bg-white transition cursor-pointer';
-        repTab.className = 'py-4 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer';
-        refForm.classList.remove('hidden');
-        repForm.classList.add('hidden');
-      } else {
-        repTab.className = 'py-4 px-4 text-xs sm:text-sm font-bold border-b-2 border-amber-500 text-slate-900 bg-white transition cursor-pointer';
-        refTab.className = 'py-4 px-4 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition cursor-pointer';
-        repForm.classList.remove('hidden');
-        refForm.classList.add('hidden');
-      }
-    }
-
-    function handleQrCheck(e, type) {
-      e.preventDefault();
-      const input = document.getElementById(type === 'referral' ? 'referral-phone' : 'repeat-phone');
-      const digits = input.value.replace(/\D/g, '');
-      const resBox = document.getElementById('qr-result');
-      resBox.classList.remove('hidden');
-
-      if (digits.length < 10) {
-        resBox.className = 'mt-5 rounded-2xl p-4 border bg-rose-50 border-rose-200 text-rose-800 text-sm';
-        resBox.innerHTML = '<strong>Please enter a valid 10-digit phone number.</strong>';
-        return;
-      }
-
-      const formatted = `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6,10)}`;
-      // Apply 20% discount to estimator & booking form
-      setEstimatorDiscount(true);
-      document.getElementById('booking-discount').checked = true;
-      document.getElementById('booking-ref-code').value = type === 'referral' ? `REF-${digits}` : `REPEAT-${digits}`;
-      updateBookingEstimate();
-
-      resBox.className = 'mt-5 rounded-2xl p-4 border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm';
-      if (type === 'referral') {
-        resBox.innerHTML = `<strong>Verified!</strong> Referral ID <span class="font-mono font-bold">${formatted}</span> unlocked <strong>20% off</strong> your first service. Applied to the Estimator &amp; Scheduler below!`;
-      } else {
-        resBox.innerHTML = `<strong>Welcome back!</strong> Cell ID <span class="font-mono font-bold">${formatted}</span> qualifies for your <strong>5-Month Repeat Client 20% Discount</strong>. Applied to the Estimator &amp; Scheduler below!`;
-      }
-      showActionToast('20% discount applied!');
-    }
-
-    // =========================================================================
-    // 5. SERVICE SCHEDULING & .ICS CALENDAR DOWNLOAD
-    // =========================================================================
-    function selectTimeSlot(btn, timeStr) {
-      document.querySelectorAll('#time-slots .slot-pill').forEach(p => p.setAttribute('aria-pressed', 'false'));
-      btn.setAttribute('aria-pressed', 'true');
-      document.getElementById('booking-time').value = timeStr;
-    }
-
-    function updateBookingEstimate() {
-      const checked = Array.from(document.querySelectorAll('input[name="booking-service"]:checked')).map(cb => cb.value);
-      const mode = document.getElementById('booking-mode').value;
-      const hasDisc = document.getElementById('booking-discount').checked;
-      let reduction = 0;
-      if (mode === 'remote') reduction += 0.20;
-      if (hasDisc) reduction += 0.20;
-      const mult = 1 - reduction;
-      let total = 0;
-      checked.forEach(k => { total += Math.round(BASE_RATES[k].price * mult); });
-
-      document.getElementById('booking-total').textContent = `$${total}`;
-      if (checked.length === 0) {
-        document.getElementById('booking-rate-breakdown').textContent = '(select service above)';
-      } else if (reduction > 0) {
-        document.getElementById('booking-rate-breakdown').textContent = `(${Math.round(reduction * 100)}% off applied)`;
-      } else {
-        document.getElementById('booking-rate-breakdown').textContent = '(standard on-site rate)';
-      }
-    }
-
-    function handleBookingSubmit(e) {
-      e.preventDefault();
-      const checked = Array.from(document.querySelectorAll('input[name="booking-service"]:checked')).map(cb => cb.value);
-      if (checked.length === 0) {
-        showActionToast('Please select at least one service.');
-        return;
-      }
-
-      const mode = document.getElementById('booking-mode').value;
-      const hasDisc = document.getElementById('booking-discount').checked;
-      const date = document.getElementById('booking-date').value;
-      const time = document.getElementById('booking-time').value;
-      const name = document.getElementById('booking-name').value.trim();
-      const phone = document.getElementById('booking-phone').value.trim();
-      const email = document.getElementById('booking-email').value.trim();
-      const issue = document.getElementById('booking-issue').value.trim();
-      const refCode = document.getElementById('booking-ref-code').value.trim();
-
-      let reduction = 0;
-      if (mode === 'remote') reduction += 0.20;
-      if (hasDisc) reduction += 0.20;
-      const mult = 1 - reduction;
-      const serviceNames = checked.map(k => BASE_RATES[k].name);
-      const total = checked.reduce((acc, k) => acc + Math.round(BASE_RATES[k].price * mult), 0);
-
-      state.lastBooking = { serviceNames, mode, hasDisc, reduction, total, date, time, name, phone, email, issue, refCode };
-
-      const details = document.getElementById('booking-conf-details');
-      details.innerHTML = `
-        <p><strong>Client:</strong> ${name} (${phone})</p>
-        <p><strong>Services:</strong> ${serviceNames.join(', ')}</p>
-        <p><strong>Delivery:</strong> ${mode === 'remote' ? 'Remote (-20% off)' : 'On-Site (Columbia / Richland County, SC)'}</p>
-        <p><strong>Preferred Slot:</strong> ${date} at ${time}</p>
-        ${refCode ? `<p><strong>Promo / Referral ID:</strong> ${refCode}</p>` : ''}
-        <p class="pt-2 border-t border-slate-200 text-base"><strong>Estimated Total:</strong> $${total} ${reduction > 0 ? `<span class="text-xs font-semibold text-emerald-700">(${Math.round(reduction*100)}% total savings)</span>` : ''}</p>
-      `;
-
-      document.getElementById('booking-form').classList.add('hidden');
-      document.getElementById('booking-confirmation').classList.remove('hidden');
-      showActionToast('Booking request confirmed!');
-    }
-
-    function resetBookingForm() {
-      document.getElementById('booking-confirmation').classList.add('hidden');
-      document.getElementById('booking-form').classList.remove('hidden');
-    }
-
-    function downloadICS() {
-      if (!state.lastBooking) return;
-      const b = state.lastBooking;
-      // Convert date (YYYY-MM-DD) and time (e.g. 1:30 PM) to basic UTC-like local ICS stamp
-      const [y, m, d] = b.date.split('-');
-      const [tPart, ampm] = b.time.split(' ');
-      let [hh, mm] = tPart.split(':').map(Number);
-      if (ampm === 'PM' && hh !== 12) hh += 12;
-      if (ampm === 'AM' && hh === 12) hh = 0;
-      const pad = n => String(n).padStart(2, '0');
-      const start = `${y}${m}${d}T${pad(hh)}${pad(mm)}00`;
-      const end = `${y}${m}${d}T${pad(hh + 1)}${pad(mm)}00`;
-
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Troubleshooting Stars//Booking//EN',
-        'BEGIN:VEVENT',
-        `DTSTART:${start}`,
-        `DTEND:${end}`,
-        `SUMMARY:Troubleshooting Stars - ${b.serviceNames.join(', ')}`,
-        `DESCRIPTION:${b.issue.replace(/\n/g, ' ')} | Est. Total: $${b.total}`,
-        `LOCATION:${b.mode === 'remote' ? 'Remote Session' : SITE_CONFIG.location}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Troubleshooting_Stars_Appointment.ics';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showActionToast('Calendar invite downloaded (.ics)');
-    }
-
-    // Contact form feedback
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      e.target.reset();
-      document.getElementById('contact-success').classList.remove('hidden');
-      showActionToast('Message sent!');
-    }
-
-    // Mobile menu toggle
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    });
-    document.querySelectorAll('#mobile-menu a').forEach(a => {
-      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
-    });
-
-    // =========================================================================
-    // 6. INITIALIZATION ON PAGE LOAD
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      // Populate config links
-      document.getElementById('qa-call').href = `tel:${SITE_CONFIG.phoneRaw}`;
-      document.getElementById('qa-sms').href = `sms:${SITE_CONFIG.phoneRaw}`;
-      document.getElementById('qa-email').href = `mailto:${SITE_CONFIG.email}`;
-      document.getElementById('contact-call').href = `tel:${SITE_CONFIG.phoneRaw}`;
-      document.getElementById('contact-email').href = `mailto:${SITE_CONFIG.email}`;
-      document.getElementById('display-phone').textContent = SITE_CONFIG.phoneDisplay;
-      document.getElementById('display-email').textContent = SITE_CONFIG.email;
-
-      // Default booking date to tomorrow
-      const tomorrow = new Date(Date.now() + 86400000);
-      document.getElementById('booking-date').value = tomorrow.toISOString().split('T')[0];
-
-      // Attempt automatic vCard download + show non-intrusive toast
-      setTimeout(() => {
-        downloadVCard(false);
-        showVCardToast();
-      }, 650);
-    });
+    })();
   </script>
 </body>
 </html>
