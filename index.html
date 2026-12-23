@@ -287,7 +287,8 @@
 
         <a
           class="action"
-          href="./Troubleshooting-Stars-LLC.vcf"
+          id="vcardDownload"
+          href="data:text/vcard;charset=utf-8,"
           download="Troubleshooting-Stars-LLC.vcf"
         >
           <span class="circle" aria-hidden="true">
@@ -352,5 +353,36 @@
       *Subject to availability. Troubleshooting Stars, LLC.
     </footer>
   </main>
+
+  <script id="vcardData" type="text/vcard">
+BEGIN:VCARD
+VERSION:3.0
+N:;Troubleshooting Stars, LLC;;;
+FN:Troubleshooting Stars, LLC
+ORG:Troubleshooting Stars, LLC
+TITLE:Owner / Operator
+TEL;TYPE=PREF,VOICE:+18558778277
+EMAIL;TYPE=PREF,INTERNET:superstar@troubleshootingstars.com
+URL:https://TroubleshootingStars.com
+PHOTO;VALUE=URI:https://TroubleshootingStars.com/images/TroubleshootingStarsRound512.jpeg
+END:VCARD
+  </script>
+
+  <script>
+    (function () {
+      const vcardEl = document.getElementById("vcardData");
+      const linkEl = document.getElementById("vcardDownload");
+      if (!vcardEl || !linkEl) return;
+
+      const raw = vcardEl.textContent.trim().replace(/\r?\n/g, "\r\n") + "\r\n";
+      const blob = new Blob([raw], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      linkEl.href = url;
+      linkEl.addEventListener("click", () => {
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+      }, { once: true });
+    })();
+  </script>
 </body>
 </html>
