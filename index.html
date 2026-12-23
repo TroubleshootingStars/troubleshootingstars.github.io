@@ -62,25 +62,25 @@
       background: linear-gradient(90deg, transparent, rgba(86, 204, 242, 0.6), rgba(176, 107, 245, 0.6), transparent);
     }
 
-    .logo-window {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 200px;
-      border-radius: var(--radius-lg);
-      background: #030408;
-      border: 1px solid var(--hairline);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 16px;
-    }
+.logo-window {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* matches TroubleshootingStarsRectangle.jpg without max-height squeezing */
+  border-radius: var(--radius-lg);
+  background: #000;
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+  margin: 0 auto 16px;
+}
 
-    .logo-window img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
+.logo-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* fills the frame; switch to `contain` if any edge text clips */
+  object-position: center;
+  display: block;
+  -webkit-mask-image: radial-gradient(ellipse 94% 90% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 94% 90% at 50% 50%, #000 72%, transparent 100%);
+}
 
     .logo-fallback {
       display: none;
